@@ -1,0 +1,192 @@
+:root {
+  color-scheme: only light;
+  --font: 'Inter', system-ui, sans-serif;
+  --blue: #8db6f7;
+  --ink: #111;
+  --seal: #7b1e1e;
+  --focus: #1a8cff;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  background: #1b1b1b;
+  font-family: var(--font);
+  color: var(--ink);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Background kertas dipakai bareng sama kedua halaman (kayak Smart animate di Figma) */
+.phone {
+  position: relative;
+  width: min(100vw, 430px);
+  height: 100vh;
+  height: 100dvh;
+  margin: 0 auto;
+  overflow: hidden;
+  background: #e9e9e7 url('bg-kertas.png') center / cover no-repeat;
+}
+.screen { position: absolute; inset: 0; }
+
+/* ====== HALAMAN 1: COVER ====== */
+.cover {
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  /* Figma: Smart animate, Ease in and out, 300ms */
+  transition: opacity 300ms cubic-bezier(.42, 0, .58, 1);
+}
+.cover.open { opacity: 0; pointer-events: none; }
+.cover[hidden] { display: none; }
+
+.cover-content {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  padding: 0 24px;
+}
+
+.cover-title span {
+  display: inline-block;
+  font-weight: 600;
+  font-size: clamp(24px, 7vw, 30px);
+  line-height: 1.2;
+  color: #fff;
+  background: var(--blue);
+  padding: 6px 16px;
+}
+
+.envelope {
+  position: relative;
+  width: 60%;
+  aspect-ratio: 1.62 / 1;
+  background: url('amplop.png') center / 100% 100% no-repeat;
+}
+.env-photo {
+  position: absolute;
+  left: -28%;
+  bottom: -8%;
+  width: 56%;
+  height: auto;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, .25));
+  pointer-events: none;
+}
+
+.seal {
+  position: absolute;
+  left: 48.5%;
+  top: 70%;
+  width: 20%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  background: radial-gradient(circle at 35% 30%, #b13a3a, var(--seal) 60%, #4d1010);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, .35);
+  animation: pulse 1.8s ease-in-out infinite;
+}
+.seal span {
+  position: absolute;
+  inset: 18%;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, .28);
+}
+.seal:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+@keyframes pulse {
+  0%   { box-shadow: 0 2px 5px rgba(0,0,0,.35), 0 0 0 0 rgba(123,30,30,.5); }
+  70%  { box-shadow: 0 2px 5px rgba(0,0,0,.35), 0 0 0 14px rgba(123,30,30,0); }
+  100% { box-shadow: 0 2px 5px rgba(0,0,0,.35), 0 0 0 0 rgba(123,30,30,0); }
+}
+
+/* ====== HALAMAN 2: SURAT ====== */
+.letter {
+  z-index: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  opacity: 0;
+  transition: opacity 300ms cubic-bezier(.42, 0, .58, 1);
+}
+.letter.show { opacity: 1; }
+
+.letter-inner {
+  padding: 22px 0 0;
+  min-height: 100%;
+  font-size: clamp(11.5px, 3.6vw, 15px);
+  line-height: 1.28;
+  font-weight: 700;
+  text-wrap: pretty;
+}
+.letter-inner::after { content: ""; display: block; clear: both; }
+.letter p { margin: 0 0 10px; padding: 0 8px 0 4px; }
+
+.hello {
+  display: inline-block;
+  font-weight: 600;
+  font-size: clamp(22px, 6.8vw, 28px);
+  line-height: 1.25;
+  color: #fff;
+  background: var(--blue);
+  padding: 4px 14px;
+  margin: 0 0 10px 11px;
+}
+
+/* foto kanan atas, nempel ke pinggir kanan */
+.pic-tr {
+  float: right;
+  width: 30%;
+  aspect-ratio: 1.15 / 1;
+  object-fit: cover;
+  margin: 28px 0 6px 6px;
+}
+
+/* paragraf dengan foto di sisi kiri */
+.side { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 10px; clear: right; }
+.side p { flex: 1; margin: 0; padding: 0 8px 0 0; }
+.cut-l {
+  flex: 0 0 24%;
+  width: 24%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  margin: 4px 0 0 8px;
+}
+.pic-bl {
+  flex: 0 0 23%;
+  width: 23%;
+  height: auto;
+  aspect-ratio: .73 / 1;
+  object-fit: cover;
+  margin: 2px 0 0 0;
+}
+
+/* bagian bawah: foto lebar + tanda tangan */
+.foot {
+  clear: both;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 4px;
+}
+.wide {
+  display: block;
+  width: 53%;
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
+}
+.sign { margin: 0; padding: 0 14px 10px 0; font-weight: 600; text-align: right; }
+
+/* Gambar yang belum ada jadi kotak putus-putus */
+img.missing {
+  background: rgba(0, 0, 0, .06);
+  outline: 1px dashed rgba(0, 0, 0, .35);
+  color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cover, .letter { transition-duration: 1ms; }
+  .seal { animation: none; }
+}
